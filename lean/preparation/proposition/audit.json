@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N equal to two satisfies both assumptions. N equal to zero fails the lower bound, and every odd N fails the parity assumption.",
+      "clause": "even-positive-degree-parameter",
+      "conclusion": "Every N in that domain must satisfy the same leading coefficient equality for its defined Lagrange sign interpolant.",
+      "definitions": "Even N is the natural-number parity condition and the explicit lower bound matches the paper’s specialization to positive even N.",
+      "dependencies": "The domain uses the natural numbers, natural order, and the standard Mathlib parity predicate. No Fourier-limit hypothesis is required.",
+      "hypotheses": "The antecedents 2 ≤ N and Even N are the only global assumptions. They are precisely the manuscript’s lower bound and parity restriction.",
+      "nonvacuity": "The values N equal to 2, 4, and all positive even successors satisfy the antecedents, so the implication applies on an infinite domain.",
+      "quantifiers": "The claim is universal in N. Every even natural number at least two represents exactly one even integer in the manuscript domain.",
+      "scope_and_credit": "The positive even convention comes from §1.2 of John Cullinan and Elisabeth Young’s arXiv:2603.05408v1 and applies in §2 Remark 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes the nodes at both endpoints. At N equal to two the nodes are minus one, zero, and one, and each basis product has two factors.",
+      "clause": "centered-lagrange-basis",
+      "conclusion": "Term by term this is the manuscript’s Lagrange basis in the rational polynomial ring, with the same centered node and denominator signs.",
+      "definitions": "Each Lean factor multiplies the rational constant inverse of i minus j by X minus the rational node j minus N over two.",
+      "dependencies": "Finset range and erase implement the index set. Mathlib polynomial C embeds rational constants and X supplies the indeterminate.",
+      "hypotheses": "The outer sum supplies i from zero through N and the same range with erase i supplies j. Distinct indices give nonzero denominators.",
+      "nonvacuity": "At its own node an included basis polynomial evaluates to one. At any different node in the range its factor for that node vanishes.",
+      "quantifiers": "At each included outer index i, the product considers exactly the integers j from zero through N with i removed.",
+      "scope_and_credit": "The product is the Cullinan–Young definition on printed page 6 before Proposition 7. Rational coefficients follow from the rational nodes and differences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i equal to zero, N over two, and N, the weights are respectively minus one, zero, and plus one.",
+      "clause": "centered-sign-interpolant",
+      "conclusion": "The resulting polynomial has the prescribed sign at each centered node. The weights in the finite sum have the source orientation.",
+      "definitions": "Lean applies SignType.sign to the rational i minus N over two, coerces it to the corresponding rational, and embeds it as a constant polynomial.",
+      "dependencies": "The sum uses the previously defined basis, Mathlib rational comparisons and SignType.sign, the rational sign coercion, and polynomial C.",
+      "hypotheses": "The fixed N is positive and even. The domain contains the integer index N over two at which the sign changes through zero.",
+      "nonvacuity": "At the two endpoint nodes the polynomial takes minus one and plus one, so the interpolant is nonzero for every admissible N.",
+      "quantifiers": "The sum ranges over every integer index i from zero to N inclusive, for each allowed even N.",
+      "scope_and_credit": "Equation (5), the page 6 definition, and the statement of Proposition 7 agree on the sign. The opening line of the Proposition 7 proof reverses the sign argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to two, m is zero, the Catalan number and factorial are both one, and the centered sign samples make I_2 equal to x.",
+      "clause": "catalan-leading-coefficient",
+      "conclusion": "Polynomial.leadingCoeff is equated with the rational product of the parity sign and the Catalan number divided by the factorial of N minus one.",
+      "definitions": "Mathlib catalan m is the natural Catalan number, with the manuscript normalization binomial(2m,m) divided by m plus one. Lean casts it to the rationals.",
+      "dependencies": "The Lean target uses Mathlib leadingCoeff, catalan, factorial and rational arithmetic. Proposition 6 and Proposition 12 establish the corresponding written-result credit.",
+      "hypotheses": "N at least two prevents natural subtraction from truncating either difference, and even N makes the division by two exact.",
+      "nonvacuity": "The factorial is nonzero and the Catalan number is positive. Both the rational expression and the interpolant’s leading coefficient are meaningful.",
+      "quantifiers": "The derived m equals (N minus two) over two for each admissible N. It is determined by N and introduces no independent parameter.",
+      "scope_and_credit": "Remark 8 states the numerical observation. The expansion in the same preprint gives the coefficient, and TruReTuring supplies the fixed formal proof of this exact interpolant identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d66999938a4db5cb6e5ac6a581b144f815f9acf3d0afb99ee1613e5d2c32cbe",
+  "repository": "lean4human/L4H-20261210-053616-82C6-cullinan-young-krawtchouk-sign-leading-coefficient-remark-8",
+  "reviewer_operation": "site-review-UYiEDIAoAM9-Tt-XoI-P0mY7UTHUZb37cuRVL5bT4cc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the two submitted languages agree on the four mathematical obligations. The universal positive even quantifier comes from §1.2. Equation (5) and the printed page 6 definition determine the centered nodes, sign values, index ranges and Lagrange basis. Remark 8 supplies the full leading coefficient equality, with its Catalan normalization, parity sign and factorial denominator. On substituting n = N − 2 into Proposition 12, equations (10) and (19) give the multiplier (−1)^m binomial(N,N/2)/(2(N − 1)) = (−1)^m C_m. Equation (3) gives 1/(N − 1)! as the leading coefficient of k_(N−1). Proposition 6 identifies the interpolant with F_N at p = 1/2. This justifies the written-result credit while retaining the original observation and separate attribution for the fixed Lean proof.",
+  "source_digest": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204",
+  "target_id": "proposition"
+}

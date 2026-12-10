@@ -24,6 +24,30 @@
           "value": "该公式给出克拉夫丘克逼近中符号函数插值多项式首项系数的精确绝对值及其交替符号。"
         }
       },
+      "review": {
+        "boundary_cases": "At N equal to two the nodes are minus one, zero and one and I_2 is x, so both sides are one. The central weight vanishes for every allowed N and i equals j is excluded from the product.",
+        "correspondence": {
+          "conclusion": "The frozen equality asserts the leading coefficient of I_N is the Catalan number of (N minus two) over two, multiplied by the indicated parity sign and divided by (N minus one) factorial.",
+          "correspondence": "The natural operations agree with the manuscript’s integer operations on this domain, and polynomial leadingCoeff over the rationals gives the same coefficient after embedding the polynomial into the reals.",
+          "definitions": "Equation (5) specifies the samples with positive sign argument i minus N over two. The manuscript’s product and sum match the frozen rational polynomial definitions term by term.",
+          "hypotheses": "The paper begins with positive N and then specializes to even N. This is exactly the frozen natural domain with 2 ≤ N and Even N.",
+          "reviewer": "site-review-UYiEDIAoAM9-Tt-XoI-P0mY7UTHUZb37cuRVL5bT4cc",
+          "scope": "The frozen target asserts the even-N I_N coefficient identity. Proposition 6 supplies its stated consequence for F_N. Gibbs overshoot boundedness, convergence and value have their own source coordinates.",
+          "source_statement": "Read arXiv:2603.05408v1, §2, printed page 6, the interpolation definitions before Proposition 7 and the numerical formula in Remark 8, under the even-N convention of §1.2."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib for polynomials, finite sums and products, sign and Catalan numbers. The cited solution depends on the fixed TruReTuring declaration. The written implication uses Propositions 6 and 12 and equations (3), (10), and (19).",
+        "domains": "Natural indices implement the displayed integer ranges. Centered nodes, weights, basis polynomials and coefficients use rationals. The manuscript sign samples lie in minus one, zero, and one.",
+        "evidence": {
+          "audit_sha256": "129e301e981af99e9264fcc4c7640e93bebf07b39fa276161b65fa3a97685813",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d66999938a4db5cb6e5ac6a581b144f815f9acf3d0afb99ee1613e5d2c32cbe"
+        },
+        "nonvacuity": "N equal to two is admissible, and every positive even N is covered. Distinct endpoints take distinct sign values, while every factorial denominator is positive.",
+        "preparer": "site-publication-3b9456710c9da5d1ba3de599c17baaf8fe574a86",
+        "reviewer": "site-review-UYiEDIAoAM9-Tt-XoI-P0mY7UTHUZb37cuRVL5bT4cc",
+        "source_sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204",
+        "target_digest": "b05787b3dc7c9ef45fe7b2197af3dc0c5835e174c4644e8edbd8e6dc772fd590"
+      },
       "source": {
         "authors": [
           "John Cullinan",
@@ -35,7 +59,7 @@
         "revision": "3b9456710c9da5d1ba3de599c17baaf8fe574a86",
         "sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b05787b3dc7c9ef45fe7b2197af3dc0c5835e174c4644e8edbd8e6dc772fd590"
     }
   }
