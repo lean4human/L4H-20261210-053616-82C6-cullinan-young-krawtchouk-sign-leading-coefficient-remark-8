@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053616-82C6-cullinan-young-krawtchouk-sign-leading-coefficient-remark-8",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every even integer $N\\ge 2$, let $I_N\\in\\mathbb{Q}[x]$ be the Lagrange interpolating polynomial\n$$\nI_N(x)=\\sum_{i=0}^{N}\\operatorname{sgn}(i-N/2)\\,\\ell_i(x),\n\\qquad\n\\ell_i(x)=\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\\frac{x-(j-N/2)}{i-j}.\n$$\nHere $i$ and $j$ are integer indices, and the sign function takes values $-1$, $0$, and $1$ on negative, zero, and positive arguments, respectively.\n\nProve the formula suggested in Remark 8 for its leading coefficient. With $m=(N-2)/2$ and $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ the $m$th Catalan number,\n$$\n\\operatorname{lc}(I_N)=\\frac{(-1)^m C_m}{(N-1)!}.\n$$",
+          "title": "Leading coefficient of the Krawtchouk sign interpolant (Cullinan–Young, Remark 8)",
+          "value": "The formula gives the exact magnitude and alternating sign of the highest-degree coefficient of the sign interpolant used in the Krawtchouk approximation."
+        },
+        "zh": {
+          "statement": "对每个偶数 $N\\ge 2$，令 $I_N\\in\\mathbb{Q}[x]$ 为拉格朗日插值多项式\n$$\nI_N(x)=\\sum_{i=0}^{N}\\operatorname{sgn}(i-N/2)\\,\\ell_i(x),\n\\qquad\n\\ell_i(x)=\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\\frac{x-(j-N/2)}{i-j}.\n$$\n其中 $i$ 和 $j$ 为整数下标，符号函数对负数、零和正数分别取值 $-1$、$0$ 和 $1$。\n\n证明 Remark 8 所提出的首项系数公式。令 $m=(N-2)/2$，并记第 $m$ 个卡塔兰数为 $C_m=\\frac{1}{m+1}\\binom{2m}{m}$，则\n$$\n\\operatorname{lc}(I_N)=\\frac{(-1)^m C_m}{(N-1)!}.\n$$",
+          "title": "克拉夫丘克符号函数插值多项式的首项系数（Cullinan–Young，Remark 8）",
+          "value": "该公式给出克拉夫丘克逼近中符号函数插值多项式首项系数的精确绝对值及其交替符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Cullinan",
+          "Elisabeth Young"
+        ],
+        "locator": "arXiv:2603.05408v1, §2, Remark 8, printed p. 6. The formula follows from Proposition 12.",
+        "path": "README.md",
+        "prior_credit": "John Cullinan and Elisabeth Young state the Catalan formula as a numerical observation in Remark 8. Their Proposition 6 identifies $I_N$ with $F_N$. In their proved expansion in Proposition 12, the $n=N-2$ summand is the only one of degree $N-1$. Equation (3) gives leading coefficient $1/(N-1)!$ for $k_{N-1}(x;N)$. Substituting Eqs. (10) and (19) into its multiplier in Proposition 12 gives $(-1)^m\\binom{N}{N/2}/(2(N-1))=(-1)^m C_m$ for $m=(N-2)/2$. The referenced TruReTuring declaration proves the coefficient formula for the rational sign interpolant.",
+        "revision": "3b9456710c9da5d1ba3de599c17baaf8fe574a86",
+        "sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204"
+      },
+      "state": "preparing",
+      "target_digest": "b05787b3dc7c9ef45fe7b2197af3dc0c5835e174c4644e8edbd8e6dc772fd590"
+    }
+  }
 }
