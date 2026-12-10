@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ be an even integer.",
+      "id": "even-positive-degree-parameter",
+      "lean_fragment": "∀ N : ℕ, 2 ≤ N → Even N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell_i(x)=\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\\frac{x-(j-N/2)}{i-j}.",
+      "id": "centered-lagrange-basis",
+      "lean_fragment": "noncomputable def cullinanYoungLagrangeBasis (N i : ℕ) : ℚ[X] :=\n  ∏ j ∈ (Finset.range (N + 1)).erase i,\n    C (1 / ((i : ℚ) - j)) * (X - C ((j : ℚ) - (N : ℚ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_N(x)=\\sum_{i=0}^{N}\\operatorname{sgn}(i-N/2)\\,\\ell_i(x),",
+      "id": "centered-sign-interpolant",
+      "lean_fragment": "noncomputable def cullinanYoungSignInterpolant (N : ℕ) : ℚ[X] :=\n  ∑ i ∈ Finset.range (N + 1),\n    C ((SignType.sign ((i : ℚ) - (N : ℚ) / 2) : SignType) : ℚ) * cullinanYoungLagrangeBasis N i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $m=(N-2)/2$ and $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ the $m$th Catalan number,\n$$\n\\operatorname{lc}(I_N)=\\frac{(-1)^m C_m}{(N-1)!}.\n$$",
+      "id": "catalan-leading-coefficient",
+      "lean_fragment": "(cullinanYoungSignInterpolant N).leadingCoeff = (-1) ^ ((N - 2) / 2) * (catalan ((N - 2) / 2) : ℚ) / ((N - 1).factorial : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3b9456710c9da5d1ba3de599c17baaf8fe574a86",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a uniform equality over the rationals for all even integers N at least two, including the least case N equal to two.",
+      "credit": "John Cullinan and Elisabeth Young state the formula in Remark 8 of arXiv:2603.05408v1. Their Propositions 6 and 12 and equations (3), (10), and (19) imply it. TruReTuring supplies the fixed Lean proof of the interpolant coefficient identity.",
+      "motivation": "The sign interpolant gives a polynomial model of the Krawtchouk Fourier approximation. Remark 8 proposes an exact Catalan formula for its leading coefficient.",
+      "statement": "For every even integer $N\\ge 2$, let $I_N\\in\\mathbb{Q}[x]$ be the Lagrange interpolating polynomial\n$$\nI_N(x)=\\sum_{i=0}^{N}\\operatorname{sgn}(i-N/2)\\,\\ell_i(x),\n\\qquad\n\\ell_i(x)=\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\\frac{x-(j-N/2)}{i-j}.\n$$\nHere $i$ and $j$ are integer indices, and the sign function takes values $-1$, $0$, and $1$ on negative, zero, and positive arguments, respectively.\n\nProve the formula suggested in Remark 8 for its leading coefficient. With $m=(N-2)/2$ and $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ the $m$th Catalan number,\n$$\n\\operatorname{lc}(I_N)=\\frac{(-1)^m C_m}{(N-1)!}.\n$$",
+      "title": "Leading coefficient of the Krawtchouk sign interpolant (Cullinan–Young, Remark 8)"
+    },
+    "zh": {
+      "contribution": "冻结目标把首项系数写成有理数中的精确等式，统一覆盖每个大于等于二的偶整数，包括最小情形 N 等于二。",
+      "credit": "John Cullinan 和 Elisabeth Young 在 arXiv:2603.05408v1 的 Remark 8 陈述该公式。同版命题 6、12 与式（3）、（10）、（19）推出它。TruReTuring 的固定 Lean 声明证明同一插值多项式的系数等式。",
+      "motivation": "符号函数的拉格朗日插值多项式刻画克拉夫丘克傅里叶逼近。论文 Remark 8 给出它的首项系数与卡塔兰数之间的数值观察。",
+      "statement": "对每个偶数 $N\\ge 2$，令 $I_N\\in\\mathbb{Q}[x]$ 为拉格朗日插值多项式\n$$\nI_N(x)=\\sum_{i=0}^{N}\\operatorname{sgn}(i-N/2)\\,\\ell_i(x),\n\\qquad\n\\ell_i(x)=\\prod_{\\substack{0\\le j\\le N\\\\j\\ne i}}\\frac{x-(j-N/2)}{i-j}.\n$$\n其中 $i$ 和 $j$ 为整数下标，符号函数对负数、零和正数分别取值 $-1$、$0$ 和 $1$。\n\n证明 Remark 8 所提出的首项系数公式。令 $m=(N-2)/2$，并记第 $m$ 个卡塔兰数为 $C_m=\\frac{1}{m+1}\\binom{2m}{m}$，则\n$$\n\\operatorname{lc}(I_N)=\\frac{(-1)^m C_m}{(N-1)!}.\n$$",
+      "title": "克拉夫丘克符号函数插值多项式的首项系数（Cullinan–Young，Remark 8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053616-82C6-cullinan-young-krawtchouk-sign-leading-coefficient-remark-8",
+  "review_scope": {
+    "boundary_cases": "At N equal to two the nodes are minus one, zero and one and I_2 is x, so both sides are one. The central weight vanishes for every allowed N and i equals j is excluded from the product.",
+    "correspondence": {
+      "conclusion": "The frozen equality asserts the leading coefficient of I_N is the Catalan number of (N minus two) over two, multiplied by the indicated parity sign and divided by (N minus one) factorial.",
+      "correspondence": "The natural operations agree with the manuscript’s integer operations on this domain, and polynomial leadingCoeff over the rationals gives the same coefficient after embedding the polynomial into the reals.",
+      "definitions": "Equation (5) specifies the samples with positive sign argument i minus N over two. The manuscript’s product and sum match the frozen rational polynomial definitions term by term.",
+      "hypotheses": "The paper begins with positive N and then specializes to even N. This is exactly the frozen natural domain with 2 ≤ N and Even N.",
+      "reviewer": "site-review-UYiEDIAoAM9-Tt-XoI-P0mY7UTHUZb37cuRVL5bT4cc",
+      "scope": "The frozen target asserts the even-N I_N coefficient identity. Proposition 6 supplies its stated consequence for F_N. Gibbs overshoot boundedness, convergence and value have their own source coordinates.",
+      "source_statement": "Read arXiv:2603.05408v1, §2, printed page 6, the interpolation definitions before Proposition 7 and the numerical formula in Remark 8, under the even-N convention of §1.2."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib for polynomials, finite sums and products, sign and Catalan numbers. The cited solution depends on the fixed TruReTuring declaration. The written implication uses Propositions 6 and 12 and equations (3), (10), and (19).",
+    "domains": "Natural indices implement the displayed integer ranges. Centered nodes, weights, basis polynomials and coefficients use rationals. The manuscript sign samples lie in minus one, zero, and one.",
+    "nonvacuity": "N equal to two is admissible, and every positive even N is covered. Distinct endpoints take distinct sign values, while every factorial denominator is positive.",
+    "preparer": "site-publication-3b9456710c9da5d1ba3de599c17baaf8fe574a86",
+    "reviewer": "site-review-UYiEDIAoAM9-Tt-XoI-P0mY7UTHUZb37cuRVL5bT4cc",
+    "source_sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204",
+    "target_digest": "b05787b3dc7c9ef45fe7b2197af3dc0c5835e174c4644e8edbd8e6dc772fd590"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Cullinan",
+      "Elisabeth Young"
+    ],
+    "locator": "arXiv:2603.05408v1, §2, Remark 8, printed p. 6. The formula follows from Proposition 12.",
+    "path": "README.md",
+    "prior_credit": "John Cullinan and Elisabeth Young state the Catalan formula as a numerical observation in Remark 8. Their Proposition 6 identifies $I_N$ with $F_N$. In their proved expansion in Proposition 12, the $n=N-2$ summand is the only one of degree $N-1$. Equation (3) gives leading coefficient $1/(N-1)!$ for $k_{N-1}(x;N)$. Substituting Eqs. (10) and (19) into its multiplier in Proposition 12 gives $(-1)^m\\binom{N}{N/2}/(2(N-1))=(-1)^m C_m$ for $m=(N-2)/2$. The referenced TruReTuring declaration proves the coefficient formula for the rational sign interpolant.",
+    "revision": "3b9456710c9da5d1ba3de599c17baaf8fe574a86",
+    "sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204"
+  },
+  "source_digest": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204",
+  "sources": {
+    "README.md": {
+      "sha256": "fd2a7669ec47a59fa01c47e6c267059629468dd0333d779a5517e40797ad0204"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nnoncomputable def cullinanYoungLagrangeBasis (N i : ℕ) : ℚ[X] :=\n  ∏ j ∈ (Finset.range (N + 1)).erase i,\n    C (1 / ((i : ℚ) - j)) * (X - C ((j : ℚ) - (N : ℚ) / 2))\n\nnoncomputable def cullinanYoungSignInterpolant (N : ℕ) : ℚ[X] :=\n  ∑ i ∈ Finset.range (N + 1),\n    C ((SignType.sign ((i : ℚ) - (N : ℚ) / 2) : SignType) : ℚ) * cullinanYoungLagrangeBasis N i\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 2 ≤ N → Even N →\n    (cullinanYoungSignInterpolant N).leadingCoeff = (-1) ^ ((N - 2) / 2) * (catalan ((N - 2) / 2) : ℚ) / ((N - 1).factorial : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "b05787b3dc7c9ef45fe7b2197af3dc0c5835e174c4644e8edbd8e6dc772fd590"
+  },
+  "target_id": "proposition"
+}
